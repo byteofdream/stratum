@@ -1,0 +1,60 @@
+/* STRATUM design tokens. Themes only override color roles; geometry, spacing,
+   motion and typography stay consistent across Dark, Light and Midnight. */
+:root {
+  color-scheme: dark;
+
+  /* Geometry — Material Design 3 inspired shape scale */
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 999px;
+
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  /* Motion */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-emphasized: cubic-bezier(0.2, 0, 0, 1.2);
+  --duration-fast: 120ms;
+  --duration-medium: 220ms;
+  --duration-slow: 360ms;
+
+  /* Typography */
+  --font-ui: 'Roboto', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Cascadia Code', 'Consolas', 'DejaVu Sans Mono', monospace;
+
+  /* Fixed layout metrics */
+  --titlebar-height: 44px;
+  --statusbar-height: 28px;
+  --activitybar-width: 56px;
+  --sidebar-width: 292px;
+  --sidebar-min-width: 220px;
+  --sidebar-max-width: 520px;
+  --bottom-height: 268px;
+  --bottom-min-height: 150px;
+  --tabbar-height: 42px;
+  --contextbar-height: 32px;
+  --resizer-size: 8px;
+
+  /* Layers */
+  --z-panel: 10;
+  --z-resizer: 20;
+  --z-titlebar: 30;
+  --z-context: 70;
+  --z-tooltip: 75;
+  --z-snackbar: 80;
+  --z-dialog: 90;
+
+  /* Editor defaults (kept in sync with editor settings by JS) */
+  --editor-font-size: 14px;
+  --editor-line-height: 22px;
+  --ui-scale: 1;
+}

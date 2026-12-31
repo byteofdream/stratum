@@ -1,0 +1,70 @@
+/* Dark — the default STRATUM theme. */
+:root,
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg: #111318;
+  --bg-deep: #0c0e12;
+  --surface: #191c23;
+  --surface-elevated: #222630;
+  --surface-hover: #272c38;
+  --surface-active: #2e3443;
+  --surface-inset: #14171d;
+  --surface-tonal: #232a44;
+
+  --primary: #b8c4ff;
+  --on-primary: #172046;
+  --primary-container: #2c3a72;
+  --on-primary-container: #dde3ff;
+  --primary-soft: rgba(184, 196, 255, 0.12);
+  --primary-softer: rgba(184, 196, 255, 0.07);
+
+  --secondary: #aeb6ca;
+  --on-secondary: #1c2230;
+  --secondary-container: #343b4c;
+
+  --text: #f0f1f7;
+  --text-secondary: #a6aab7;
+  --text-muted: #737987;
+  --text-inverse: #15171d;
+
+  --border: #303541;
+  --border-strong: #3d4453;
+  --outline: #4a5263;
+  --scrollbar: rgba(160, 168, 190, 0.22);
+  --scrollbar-hover: rgba(160, 168, 190, 0.4);
+
+  --danger: #ffb4ab;
+  --on-danger: #3b0908;
+  --danger-container: #5c1f1b;
+  --on-danger-container: #ffdad6;
+  --danger-soft: rgba(255, 180, 171, 0.12);
+  --warning: #f3c56c;
+  --warning-soft: rgba(243, 197, 108, 0.13);
+  --success: #8fd9ab;
+  --success-container: #1f4a34;
+  --on-success-container: #c9f5d8;
+  --success-soft: rgba(143, 217, 171, 0.12);
+  --info: #b8c4ff;
+  --info-soft: rgba(184, 196, 255, 0.12);
+
+  --scrim: rgba(4, 6, 10, 0.62);
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.32), 0 3px 10px rgba(0, 0, 0, 0.22);
+  --shadow-2: 0 10px 28px rgba(0, 0, 0, 0.42), 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-3: 0 24px 64px rgba(0, 0, 0, 0.55), 0 4px 14px rgba(0, 0, 0, 0.35);
+
+  --selection: rgba(184, 196, 255, 0.24);
+  --drop-target: rgba(184, 196, 255, 0.16);
+
+  --syntax-keyword: #c4b5fd;
+  --syntax-string: #a5d6a7;
+  --syntax-number: #f5b97a;
+  --syntax-comment: #6f7a8f;
+  --syntax-function: #93c5fd;
+  --syntax-type: #86d9e6;
+  --syntax-variable: #f0b8c8;
+  --syntax-tag: #f2a7a0;
+  --syntax-attribute: #e7c77b;
+  --syntax-property: #a9c6ff;
+  --syntax-operator: #c6ccdb;
+}

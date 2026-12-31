@@ -1,0 +1,85 @@
+/* Snackbars — bottom-right Material Design 3 style notifications. */
+#snackbar-root {
+  position: fixed;
+  right: 18px;
+  bottom: 38px;
+  z-index: var(--z-snackbar);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.snackbar {
+  pointer-events: auto;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: max-content;
+  min-width: 280px;
+  max-width: min(460px, calc(100vw - 36px));
+  padding: 12px 8px 12px 14px;
+  border-radius: 16px;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-2);
+  animation: snackbar-in var(--duration-medium) var(--ease-standard) both;
+}
+
+.snackbar.is-leaving {
+  animation: snackbar-out 160ms var(--ease-standard) forwards;
+}
+
+.snackbar__icon {
+  font-size: 20px;
+  margin-top: 1px;
+  color: var(--info);
+}
+
+.snackbar--success .snackbar__icon { color: var(--success); }
+.snackbar--warning .snackbar__icon { color: var(--warning); }
+.snackbar--error .snackbar__icon { color: var(--danger); }
+.snackbar--error { border-color: color-mix(in srgb, var(--danger) 35%, var(--border-strong)); }
+
+.snackbar__content {
+  flex: 1;
+  min-width: 0;
+  padding-top: 1px;
+}
+
+.snackbar__title {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text);
+  margin-bottom: 2px;
+}
+
+.snackbar__message {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  overflow-wrap: anywhere;
+}
+
+.snackbar__action {
+  flex: none;
+  align-self: center;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 9px;
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background var(--duration-fast) var(--ease-standard);
+}
+
+.snackbar__action:hover {
+  background: var(--primary-soft);
+}
+
+.snackbar__close {
+  flex: none;
+  margin-top: -1px;
+}

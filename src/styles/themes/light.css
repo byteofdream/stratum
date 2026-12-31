@@ -1,0 +1,69 @@
+/* Light — soft cool whites with an indigo primary. */
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  --bg: #eceef6;
+  --bg-deep: #e2e5f0;
+  --surface: #ffffff;
+  --surface-elevated: #f6f7fb;
+  --surface-hover: #eef1f8;
+  --surface-active: #e3e8f4;
+  --surface-inset: #f1f3f9;
+  --surface-tonal: #e4e8ff;
+
+  --primary: #4656b8;
+  --on-primary: #ffffff;
+  --primary-container: #dde2ff;
+  --on-primary-container: #10184a;
+  --primary-soft: rgba(70, 86, 184, 0.1);
+  --primary-softer: rgba(70, 86, 184, 0.06);
+
+  --secondary: #596073;
+  --on-secondary: #ffffff;
+  --secondary-container: #e2e5ef;
+
+  --text: #181b24;
+  --text-secondary: #555c6e;
+  --text-muted: #7c8396;
+  --text-inverse: #ffffff;
+
+  --border: #d9deea;
+  --border-strong: #c3cbdb;
+  --outline: #aeb7ca;
+  --scrollbar: rgba(70, 80, 110, 0.22);
+  --scrollbar-hover: rgba(70, 80, 110, 0.4);
+
+  --danger: #b3261e;
+  --on-danger: #ffffff;
+  --danger-container: #ffdad6;
+  --on-danger-container: #410002;
+  --danger-soft: rgba(179, 38, 30, 0.09);
+  --warning: #8a5a00;
+  --warning-soft: rgba(138, 90, 0, 0.1);
+  --success: #1d6b45;
+  --success-container: #c9f1da;
+  --on-success-container: #05210f;
+  --success-soft: rgba(29, 107, 69, 0.1);
+  --info: #4656b8;
+  --info-soft: rgba(70, 86, 184, 0.1);
+
+  --scrim: rgba(20, 24, 40, 0.38);
+  --shadow-1: 0 1px 2px rgba(26, 34, 64, 0.08), 0 3px 10px rgba(26, 34, 64, 0.06);
+  --shadow-2: 0 10px 28px rgba(26, 34, 64, 0.14), 0 2px 8px rgba(26, 34, 64, 0.08);
+  --shadow-3: 0 24px 64px rgba(26, 34, 64, 0.2), 0 4px 14px rgba(26, 34, 64, 0.1);
+
+  --selection: rgba(70, 86, 184, 0.2);
+  --drop-target: rgba(70, 86, 184, 0.12);
+
+  --syntax-keyword: #6d3fc0;
+  --syntax-string: #1d6b45;
+  --syntax-number: #a2520b;
+  --syntax-comment: #7a8396;
+  --syntax-function: #1d55b8;
+  --syntax-type: #0d6b78;
+  --syntax-variable: #9b2c62;
+  --syntax-tag: #a43a34;
+  --syntax-attribute: #7a5600;
+  --syntax-property: #2f4db3;
+  --syntax-operator: #3d4559;
+}

@@ -1,0 +1,198 @@
+/* Editor card contents: stage, empty states, Monaco host and loading state. */
+.editor-stage {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.editor-body {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  background: var(--surface);
+}
+
+.welcome,
+.editor-empty {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+}
+
+.welcome {
+  background:
+    radial-gradient(640px 300px at 50% -4%, var(--primary-soft), transparent 70%),
+    var(--surface);
+}
+
+.editor-host {
+  position: absolute;
+  inset: 0;
+  background: var(--surface);
+}
+
+.editor-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 32px;
+  text-align: center;
+  color: var(--text-muted);
+  background:
+    radial-gradient(520px 260px at 50% 32%, var(--primary-softer), transparent 72%),
+    var(--surface);
+}
+
+.editor-empty__mark {
+  width: 58px;
+  height: 58px;
+  border-radius: 17px;
+  opacity: 0.92;
+  box-shadow: var(--shadow-1);
+  margin-bottom: 6px;
+}
+
+.editor-empty__title {
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.editor-empty__text {
+  max-width: 360px;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.editor-empty__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.editor-empty__shortcuts {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 18px;
+  flex-wrap: wrap;
+  justify-content: center;
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+.editor-empty__shortcut {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.editor-loading {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-size: 12.5px;
+}
+
+.editor-loading__spinner {
+  width: 26px;
+  height: 26px;
+  border: 2.5px solid var(--border-strong);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: spin 0.85s linear infinite;
+}
+
+.editor-error {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 32px;
+  text-align: center;
+  background: var(--surface);
+}
+
+.editor-error__icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 15px;
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.editor-error__icon .icon {
+  font-size: 26px;
+}
+
+.editor-error__title {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.editor-error__text {
+  max-width: 420px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+  overflow-wrap: anywhere;
+}
+
+/* Make Monaco blend into rounded cards and theme variables. */
+.editor-host .monaco-editor,
+.editor-host .monaco-editor-background,
+.editor-host .monaco-editor .margin {
+  background-color: var(--surface) !important;
+}
+
+.editor-host .monaco-editor .scroll-decoration {
+  box-shadow: none !important;
+}
+
+.editor-host .monaco-editor .monaco-scrollable-element > .scrollbar > .slider {
+  border-radius: var(--radius-full);
+}
+
+/* Thin loading bar while lazily fetching Monaco chunks. */
+.editor-progress {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  overflow: hidden;
+  z-index: 7;
+  background: transparent;
+  pointer-events: none;
+}
+
+.editor-progress::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 35%;
+  border-radius: 2px;
+  background: var(--primary);
+  animation: progress-indeterminate 1.1s ease-in-out infinite;
+}

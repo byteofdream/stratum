@@ -1,0 +1,8 @@
+﻿/** Read-only Git status integration. Mutating workflows are not exposed yet. */
+import {state,setState} from '../core/state.js';import {bus} from '../core/events.js';import {invoke} from '../core/tauri.js';import {el,replace,icon} from '../ui/dom.js';import {logger} from '../core/logger.js';let ready=false;
+export async function refreshGit(){if(!state.workspace){setState({git:null});bus.emit('git:updated');return null}const root=state.workspace.root;try{const data=await invoke('git_status',{root});if(state.workspace?.root!==root)return null;setState({git:data});bus.emit('git:updated',data);const host=document.getElementById('git-view-body');if(host)renderGit(host,data);return data}catch(error){logger.warn('Could not read Git status',error);setState({git:null});bus.emit('git:updated');return null}}
+function renderGit(host,data){const files=(data.changes??[]).map(x=>({...x,symbol:x.status?.trim()||'M'}));replace(host,el('div',{class:'sidebar-section-label'},icon('account_tree',{size:'sm'}),data.isRepo?(data.branch??'Git changes'):'Git'),data.message?el('div',{class:'panel-empty__text',text:data.message}):null,files.length?el('div',{class:'git-file-list'},...files.map(f=>el('div',{class:'git-file-row',title:f.path},el('span',{text:f.relative??f.path}),el('span',{class:'git-file-status',text:f.symbol})))):el('div',{class:'panel-empty'},icon('check_circle',{size:'lg'}),el('div',{class:'panel-empty__title',text:'Working tree clean'}),el('div',{class:'panel-empty__text',text:'No uncommitted changes were found.'})));}
+export function resetGit(){setState({git:null});bus.emit('git:updated')}
+export function initGit(){if(ready)return;ready=true;bus.on('git:refresh',refreshGit);bus.on('workspace:opened',refreshGit);bus.on('workspace:closed',resetGit)}
+
+

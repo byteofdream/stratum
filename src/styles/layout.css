@@ -1,0 +1,410 @@
+/* Application shell: title bar, activity rail, sidebar, workbench, status bar. */
+#app {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(900px 420px at 88% -12%, var(--primary-softer), transparent 68%),
+    radial-gradient(700px 380px at -8% 108%, var(--primary-softer), transparent 70%);
+}
+
+/* --------------------------------------------------------------------------
+   Custom title bar
+   -------------------------------------------------------------------------- */
+.titlebar {
+  position: relative;
+  z-index: var(--z-titlebar);
+  flex: none;
+  height: var(--titlebar-height);
+  display: grid;
+  grid-template-columns: minmax(160px, 1fr) minmax(0, auto) minmax(160px, 1fr);
+  align-items: center;
+  padding-left: 14px;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.titlebar__brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 100%;
+  min-width: 0;
+}
+
+.titlebar__logo {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+  pointer-events: none;
+}
+
+.titlebar__name {
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 2.4px;
+  color: var(--text);
+}
+
+.titlebar__version {
+  padding: 1px 6px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--text-muted);
+  letter-spacing: 0.3px;
+}
+
+.titlebar__center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 0;
+  max-width: 52vw;
+  height: 100%;
+  padding: 0 12px;
+  color: var(--text-secondary);
+}
+
+.titlebar__project {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 500;
+  font-size: 12.5px;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.titlebar__project .icon {
+  font-size: 16px;
+  color: var(--primary);
+}
+
+.titlebar__path {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11.5px;
+  color: var(--text-muted);
+  direction: rtl;
+  text-align: left;
+}
+
+.titlebar__dot {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  flex: none;
+}
+
+.titlebar__controls {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 100%;
+  padding-right: 6px;
+}
+
+.window-btn {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 32px;
+  border-radius: 10px;
+  color: var(--text-secondary);
+  transition: background var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+.window-btn .icon {
+  font-size: 18px;
+}
+
+.window-btn:hover {
+  background: var(--surface-hover);
+  color: var(--text);
+}
+
+.window-btn:active {
+  background: var(--surface-active);
+}
+
+.window-btn--close:hover {
+  background: var(--danger-container);
+  color: var(--on-danger-container);
+}
+
+.window-btn--close:active {
+  background: var(--danger);
+  color: var(--on-danger);
+}
+
+/* --------------------------------------------------------------------------
+   Shell grid
+   -------------------------------------------------------------------------- */
+.shell {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  padding: 0 8px 0 0;
+}
+
+.activity-bar {
+  flex: none;
+  width: var(--activitybar-width);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 0 14px;
+  user-select: none;
+}
+
+.activity-bar__group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.activity-btn {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  color: var(--text-muted);
+  transition: background var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard),
+    transform var(--duration-fast) var(--ease-standard);
+}
+
+.activity-btn .icon {
+  font-size: 22px;
+}
+
+.activity-btn:hover {
+  color: var(--text);
+  background: var(--surface-hover);
+}
+
+.activity-btn:active {
+  transform: scale(0.94);
+}
+
+.activity-btn.is-active {
+  color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.activity-btn.is-active::before {
+  content: '';
+  position: absolute;
+  left: -7px;
+  top: 12px;
+  bottom: 12px;
+  width: 3px;
+  border-radius: 0 4px 4px 0;
+  background: var(--primary);
+}
+
+.activity-btn__badge {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  min-width: 15px;
+  height: 15px;
+  padding: 0 4px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-full);
+  background: var(--primary);
+  color: var(--on-primary);
+  font-size: 9.5px;
+  font-weight: 700;
+  line-height: 1;
+  border: 2px solid var(--bg);
+  box-sizing: content-box;
+}
+
+/* Sidebar wrapper includes the card and its resize handle. */
+.sidebar {
+  flex: none;
+  display: flex;
+  align-items: stretch;
+  height: calc(100% - 8px);
+  margin-bottom: 8px;
+}
+
+.sidebar.is-collapsed {
+  display: none;
+}
+
+.sidebar__card {
+  width: var(--sidebar-width);
+  min-width: var(--sidebar-min-width);
+  max-width: var(--sidebar-max-width);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+}
+
+.sidebar__views {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.workbench {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  height: calc(100% - 8px);
+  margin-bottom: 8px;
+}
+
+.editor-card {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+}
+
+.bottom-panel {
+  flex: none;
+  height: var(--bottom-height);
+  min-height: var(--bottom-min-height);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+}
+
+.bottom-panel.is-maximized {
+  height: var(--bottom-height-max, 62%);
+}
+
+/* --------------------------------------------------------------------------
+   Surface cards + resizers
+   -------------------------------------------------------------------------- */
+.surface-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-1);
+}
+
+.resizer {
+  position: relative;
+  flex: none;
+  touch-action: none;
+  z-index: var(--z-resizer);
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.resizer::after {
+  content: '';
+  position: absolute;
+  border-radius: var(--radius-full);
+  background: transparent;
+  transition: background var(--duration-fast) var(--ease-standard),
+    width var(--duration-fast) var(--ease-standard),
+    height var(--duration-fast) var(--ease-standard);
+}
+
+.resizer:hover::after,
+.resizer.is-dragging::after {
+  background: var(--primary);
+  opacity: 0.65;
+}
+
+.resizer--vertical {
+  width: var(--resizer-size);
+  cursor: col-resize;
+}
+
+.resizer--vertical::after {
+  left: 3px;
+  top: 14px;
+  bottom: 14px;
+  width: 2px;
+}
+
+.resizer--horizontal {
+  height: var(--resizer-size);
+  cursor: row-resize;
+}
+
+.resizer--horizontal::after {
+  top: 3px;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 2px;
+  width: 40px;
+}
+
+.resizer--horizontal:hover::after,
+.resizer--horizontal.is-dragging::after {
+  width: 72px;
+}
+
+body.is-resizing {
+  cursor: col-resize;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+body.is-resizing--row {
+  cursor: row-resize;
+}
+
+body.is-resizing iframe,
+body.is-resizing .monaco-editor,
+body.is-resizing .xterm {
+  pointer-events: none;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive shell behavior
+   -------------------------------------------------------------------------- */
+@media (max-width: 1080px) {
+  .titlebar {
+    grid-template-columns: minmax(120px, 1fr) minmax(0, auto) minmax(136px, 1fr);
+  }
+
+  .titlebar__version {
+    display: none;
+  }
+}
+
+@media (max-width: 860px) {
+  .titlebar__path,
+  .titlebar__dot {
+    display: none;
+  }
+
+  .activity-bar {
+    width: 50px;
+  }
+
+  .sidebar__card {
+    min-width: 200px;
+  }
+}

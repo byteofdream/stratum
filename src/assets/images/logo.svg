@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="STRATUM">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1B2030"/>
+      <stop offset="1" stop-color="#0D0F14"/>
+    </linearGradient>
+    <linearGradient id="top" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#D6DEFF"/>
+      <stop offset="1" stop-color="#9EAEFF"/>
+    </linearGradient>
+    <linearGradient id="mid" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8C9EF5"/>
+      <stop offset="1" stop-color="#6474D6"/>
+    </linearGradient>
+    <linearGradient id="low" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5A6BCB"/>
+      <stop offset="1" stop-color="#3D4A9C"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" rx="232" fill="url(#bg)"/>
+  <rect x="24" y="24" width="976" height="976" rx="212" fill="none" stroke="#303541" stroke-width="6"/>
+  <path d="M512 170 L826 342 L512 514 L198 342 Z" fill="url(#top)"/>
+  <path d="M198 482 L512 654 L826 482 L826 560 L512 732 L198 560 Z" fill="url(#mid)"/>
+  <path d="M198 654 L512 826 L826 654 L826 732 L512 904 L198 732 Z" fill="url(#low)"/>
+</svg>

@@ -1,0 +1,144 @@
+﻿<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="description" content="STRATUM вЂ” a new layer of development.">
+  <title>STRATUM</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/images/logo.svg">
+  <link rel="stylesheet" href="./styles/main.css">
+</head>
+<body>
+  <div class="startup-splash" id="startup-splash" role="status" aria-live="polite">
+    <div class="startup-splash__orb startup-splash__orb--one"></div>
+    <div class="startup-splash__orb startup-splash__orb--two"></div>
+    <div class="startup-splash__content">
+      <img class="startup-splash__logo" src="./assets/images/logo.svg" alt="">
+      <div class="startup-splash__brand">STRATUM</div>
+      <div class="startup-splash__tagline">A NEW LAYER OF DEVELOPMENT</div>
+      <div class="startup-splash__track"><span></span></div>
+      <div class="startup-splash__status">Preparing your workspace</div>
+    </div>
+  </div>  <div id="app">
+    <!-- Custom desktop title bar. The drag regions use Tauri's data attribute. -->
+    <header class="titlebar" id="titlebar">
+      <div class="titlebar__brand" data-tauri-drag-region>
+        <img class="titlebar__logo" src="./assets/images/logo.svg" alt="" draggable="false">
+        <span class="titlebar__name" data-tauri-drag-region>STRATUM</span>
+        <span class="titlebar__version" id="titlebar-version">0.4.0</span>
+      </div>
+      <div class="titlebar__center" id="titlebar-center" data-tauri-drag-region>
+        <span class="titlebar__project" id="titlebar-project">
+          <span class="icon icon--sm" aria-hidden="true">layers</span>
+          <span id="titlebar-project-name">No workspace</span>
+        </span>
+        <span class="titlebar__dot" aria-hidden="true"></span>
+        <span class="titlebar__path" id="titlebar-path">A new layer of development</span>
+      </div>
+      <div class="titlebar__controls">
+        <button class="window-btn" id="btn-minimize" type="button" aria-label="Minimize" data-tooltip="Minimize">
+          <span class="icon" aria-hidden="true">remove</span>
+        </button>
+        <button class="window-btn" id="btn-maximize" type="button" aria-label="Maximize" data-tooltip="Maximize">
+          <span class="icon" id="btn-maximize-icon" aria-hidden="true">crop_square</span>
+        </button>
+        <button class="window-btn window-btn--close" id="btn-close" type="button" aria-label="Close" data-tooltip="Close">
+          <span class="icon" aria-hidden="true">close</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="shell">
+      <nav class="activity-bar" id="activity-bar" aria-label="Primary navigation">
+        <div class="activity-bar__group" id="activity-primary"></div>
+        <div class="activity-bar__group" id="activity-secondary"></div>
+      </nav>
+
+      <aside class="sidebar" id="sidebar" aria-label="Sidebar">
+        <div class="sidebar__card surface-card">
+          <div class="sidebar__views" id="sidebar-views"></div>
+        </div>
+        <div class="resizer resizer--vertical" id="sidebar-resizer" role="separator" aria-orientation="vertical" aria-label="Resize sidebar" data-tooltip="Drag to resize"></div>
+      </aside>
+
+      <main class="workbench">
+        <section class="editor-card surface-card" id="editor-card" aria-label="Editor">
+          <div class="tabbar" id="tabbar">
+            <div class="tabbar__scroll" id="tab-strip" role="tablist" aria-label="Open editors"></div>
+            <div class="tabbar__actions" id="tab-actions"></div>
+          </div>
+          <div class="editor-stage">
+            <div class="editor-contextbar" id="editor-contextbar" hidden>
+              <div class="breadcrumbs" id="breadcrumbs" aria-label="File path"></div>
+              <div class="contextbar__actions" id="contextbar-actions"></div>
+            </div>
+            <div class="editor-body" id="editor-body">
+              <div class="welcome" id="welcome-screen"></div>
+
+              <div class="editor-empty" id="editor-empty" hidden>
+                <img class="editor-empty__mark" src="./assets/images/logo.svg" alt="" draggable="false">
+                <div class="editor-empty__title">No file is open</div>
+                <div class="editor-empty__text">Create a new file, open an existing one, or use Quick Open to jump to a file in this workspace.</div>
+                <div class="editor-empty__actions">
+                  <button class="btn btn--filled btn--sm" id="empty-new-file" type="button">
+                    <span class="icon" aria-hidden="true">note_add</span>
+                    New File
+                  </button>
+                  <button class="btn btn--outlined btn--sm" id="empty-open-file" type="button">
+                    <span class="icon" aria-hidden="true">folder_open</span>
+                    Open File
+                  </button>
+                  <button class="btn btn--text btn--sm" id="empty-quick-open" type="button">
+                    <span class="icon" aria-hidden="true">search</span>
+                    Quick Open
+                  </button>
+                </div>
+                <div class="editor-empty__shortcuts">
+                  <span class="editor-empty__shortcut"><span class="kbd">Ctrl</span><span class="kbd">P</span> Quick Open</span>
+                  <span class="editor-empty__shortcut"><span class="kbd">Ctrl</span><span class="kbd">Shift</span><span class="kbd">P</span> Commands</span>
+                  <span class="editor-empty__shortcut"><span class="kbd">Ctrl</span><span class="kbd">`</span> Terminal</span>
+                </div>
+              </div>
+
+              <div class="editor-host" id="monaco-host" hidden></div>
+              <div class="preview-host" id="preview-host" hidden></div>
+            </div>
+          </div>
+        </section>
+
+        <div class="resizer resizer--horizontal" id="bottom-resizer" role="separator" aria-orientation="horizontal" aria-label="Resize panel" hidden></div>
+
+        <section class="bottom-panel surface-card" id="bottom-panel" aria-label="Panel" hidden>
+          <header class="bottom-panel__header">
+            <div class="panel-tabs" id="bottom-tabs" role="tablist" aria-label="Panel views"></div>
+            <div class="bottom-panel__actions" id="bottom-actions"></div>
+          </header>
+          <div class="bottom-panel__body">
+            <div class="panel-view" id="panel-problems" role="tabpanel" hidden></div>
+            <div class="panel-view" id="panel-output" role="tabpanel" hidden></div>
+            <div class="panel-view panel-view--terminal" id="panel-terminal" role="tabpanel" hidden>
+              <div class="terminal-toolbar">
+                <div class="terminal-tabs" id="terminal-tabs" role="tablist" aria-label="Terminal sessions"></div>
+                <div class="terminal-toolbar__actions" id="terminal-actions"></div>
+              </div>
+              <div class="terminal-host" id="terminal-host"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <footer class="statusbar" id="statusbar" aria-label="Status bar"></footer>
+
+    <!-- Floating UI roots -->
+    <div id="overlay-root"></div>
+    <div id="context-menu-root"></div>
+    <div id="snackbar-root" aria-live="polite" aria-atomic="false"></div>
+    <div id="tooltip-root" role="tooltip" aria-hidden="true"></div>
+  </div>
+
+  <script type="module" src="./scripts/app.js"></script>
+</body>
+</html>
+
